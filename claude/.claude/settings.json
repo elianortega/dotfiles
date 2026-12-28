@@ -1,6 +1,7 @@
 {
   "env": {
-    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
   },
   "permissions": {
     "allow": [
@@ -50,7 +51,7 @@
       "Bash(gh:*)"
     ]
   },
-  "model": "fable",
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -251,8 +252,7 @@
     "command": "bash ~/.claude/statusline.sh"
   },
   "enabledPlugins": {
-    "supabase@claude-plugins-official": true,
-    "vgv-ai-flutter-plugin@very-good-claude-code-marketplace": true
+    "supabase@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "very-good-claude-code-marketplace": {

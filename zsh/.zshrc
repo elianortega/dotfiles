@@ -176,6 +176,38 @@ alias vpn="$HOME/dotfiles/.dotfiles-personal/vpn/vpn"
 # in at once. Tooling is symlinked from ~/.claude; auth/history/projects are not.
 alias claudew='CLAUDE_CONFIG_DIR="$HOME/.claude-work" claude'
 
+# Start Claude Code with claude.ai connectors for this session only.
+# They are off by default (ENABLE_CLAUDEAI_MCP_SERVERS=false in settings.json).
+#   claude-with apify            only Apify
+#   claude-with apify drive      several
+#   claude-with all              every connector
+# Anything after the names is passed to claude.
+claude-with() {
+  local -A names=(
+    apify "claude.ai Apify" gmail "claude.ai Gmail" drive "claude.ai Google Drive"
+    calendar "claude.ai Google Calendar" slack "claude.ai Slack"
+    atlassian "claude.ai Atlassian Rovo" higgsfield "claude.ai Higgsfield"
+    canva "claude.ai Canva" wallet "claude.ai Wallet App" docs "claude.ai Claude Docs"
+  )
+  local -a want=() denied=()
+  local all=0 k
+  while (( $# )) && [[ $1 != -* ]]; do
+    if [[ $1 == all ]]; then all=1
+    elif (( ${+names[$1]} )); then want+=($1)
+    else break; fi
+    shift
+  done
+  if (( !all && !${#want} )); then
+    print "usage: claude-with <all|${(kj:|:)names}>... [claude args]"; return 1
+  fi
+  if (( !all )); then
+    for k in ${(k)names}; do
+      (( ${want[(Ie)$k]} )) || denied+=("{\"serverName\":\"${names[$k]}\"}")
+    done
+  fi
+  claude --settings "{\"env\":{\"ENABLE_CLAUDEAI_MCP_SERVERS\":\"true\"},\"deniedMcpServers\":[${(j:,:)denied}]}" "$@"
+}
+
 # Rust
 export PATH="$HOME/.cargo/bin:$PATH"
 

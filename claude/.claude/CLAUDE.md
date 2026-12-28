@@ -80,10 +80,14 @@ that ran a single shell command.
 - **Short sessions.** When a work item is done, update the status file and
   stop; the next item gets a fresh session. Prefer a handoff note and a new
   session over compacting a long one.
-- **Subagents by role and model.** Spawn one only for independent work or a
-  fresh-context check. Name the role and the model: Sonnet for search and
-  implementation, Opus for verification and architecture. A subagent with no
-  model named runs on Sonnet here.
+- **Work in the session by default.** A subagent costs many times the tokens
+  of doing the same work here. Spawn one only for: a noisy read where just the
+  conclusion matters, an independent fresh-context review, or a parallel work
+  item that has clear written instructions. Use the repository's typed agent
+  for the job; `general-purpose` only when none fits. Name the role and the
+  model: Sonnet for search and implementation, Opus for verification and
+  architecture. A subagent with no model named runs on Sonnet here. Ask for a
+  short summary with evidence (about 2,000 tokens at most), never a transcript.
 - **Fan-out needs a yes when I am present.** State how many agents and why
   first. One reviewer per finished item is the standing exception. When I hand
   off a build and leave, proceed without asking.
@@ -128,6 +132,19 @@ that ran a single shell command.
   a test plan, push new branches with `-u`.
 - Gate merges on the repository's local checks. Do not wait on remote CI unless
   I ask.
+
+## AI setup
+
+- **Log every setup change.** Any change to settings, hooks, plugins, skills,
+  agents, instruction files or Orca config gets a dated line in
+  `~/dotfiles/.dotfiles-personal/ai-setup/AI-CHANGELOG.md`. The design and its
+  budgets are in `AI-SETUP.md` beside it.
+- **Connectors and plugins are off by default.** If a task needs one that is
+  not loaded, say so and tell me how to start a session with it
+  (`claude-with <name>` for a connector); do not work around it.
+- **Worktrees go through Orca.** One work item, one Orca worktree, one fresh
+  session. No hand-made sibling folders. A session that creates temporary
+  agent worktrees removes them once their work is merged or saved.
 
 ## This machine
 

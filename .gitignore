@@ -16,3 +16,6 @@ claude/.claude/skills/nav-migration-simple/
 claude/.claude/skills/nav-migration-test/
 claude/.claude/skills/test-skill/
 claude/.claude/skills/nav-migration-review/
+
+# Local backup written by tools that edit settings.json
+claude/.claude/settings.json.bak

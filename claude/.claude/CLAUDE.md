@@ -79,7 +79,9 @@ that ran a single shell command.
   read the part that matters.
 - **Short sessions.** When a work item is done, update the status file and
   stop; the next item gets a fresh session. Prefer a handoff note and a new
-  session over compacting a long one.
+  session over compacting a long one. After a pause of an hour or more, do
+  not resume a long session: write the handoff into the status file and start
+  a new session from it.
 - **Work in the session by default.** A subagent costs many times the tokens
   of doing the same work here. Spawn one only for: a noisy read where just the
   conclusion matters, an independent fresh-context review, or a parallel work
@@ -157,3 +159,8 @@ that ran a single shell command.
 - A failed review never stalls a chain. Reviewers split real defects (block)
   from judgment calls (merge, I settle later). A blocked item gets up to four
   fix rounds; if it is still stuck, tell me during the run, never only at the end.
+- An orchestrator hands off after each wave: once the wave is merged and
+  checked, write the status file and the kickoff prompt for the next wave, and
+  let a fresh session run it.
+- Every agent brief carries the spec path, the list of files to read and the
+  boundaries. The agent reads that list in one command.
